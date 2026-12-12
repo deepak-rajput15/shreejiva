@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" fill="none">
+  <defs>
+    <linearGradient id="courtyardBg" x1="0" y1="0" x2="960" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#302216" />
+      <stop offset="55%" stop-color="#1E1610" />
+      <stop offset="100%" stop-color="#110C08" />
+    </linearGradient>
+    <radialGradient id="morningRay" cx="72%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#FFE49E" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#D99B38" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#D99B38" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="terracottaPot" x1="270" y1="300" x2="670" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C86D3B" />
+      <stop offset="48%" stop-color="#9A4922" />
+      <stop offset="100%" stop-color="#5B260E" />
+    </linearGradient>
+    <linearGradient id="woodMathani" x1="455" y1="60" x2="505" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5B77B" />
+      <stop offset="50%" stop-color="#B0743A" />
+      <stop offset="100%" stop-color="#6F411B" />
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="720" fill="url(#courtyardBg)" />
+  <rect width="960" height="720" fill="url(#morningRay)" />
+
+  <!-- Heritage Stone Floor -->
+  <rect x="0" y="540" width="960" height="180" fill="#231912" />
+  <line x1="0" y1="540" x2="960" y2="540" stroke="#D9A13B" stroke-opacity="0.22" stroke-width="1.5" />
+  <!-- Woven Cotton Cloth Mat -->
+  <ellipse cx="480" cy="596" rx="285" ry="44" fill="#E8DCC2" opacity="0.2" />
+  <ellipse cx="480" cy="592" rx="220" ry="30" fill="#0B0704" opacity="0.55" />
+
+  <!-- Earthen Terracotta Matka Body -->
+  <path d="M330 330C260 390 250 515 335 585C390 612 570 612 625 585C710 515 700 390 630 330H330Z" fill="url(#terracottaPot)" />
+  <!-- Decorative Clay Bands -->
+  <path d="M292 415C380 438 580 438 668 415" stroke="#E7A778" stroke-opacity="0.45" stroke-width="3" />
+  <path d="M286 432C380 455 580 455 674 432" stroke="#4D1E09" stroke-opacity="0.5" stroke-width="2" />
+
+  <!-- Pot Rim & Cultured White Makkhan -->
+  <ellipse cx="480" cy="332" rx="154" ry="34" fill="#6F3115" />
+  <ellipse cx="480" cy="326" rx="164" ry="34" fill="#B85C2D" />
+  <ellipse cx="480" cy="328" rx="142" ry="25" fill="#FDF8EC" />
+  <!-- Whipped Butter Peaks -->
+  <path d="M366 326C388 304 420 318 446 305C470 294 504 304 532 315C556 324 584 316 594 328C550 344 410 344 366 326Z" fill="#FFFDF7" />
+  <circle cx="430" cy="326" r="16" fill="#FAF0D7" />
+  <circle cx="526" cy="324" r="18" fill="#FAF0D7" />
+
+  <!-- Wooden Mathani Shaft & Finials -->
+  <rect x="466" y="76" width="28" height="252" rx="10" fill="url(#woodMathani)" />
+  <!-- Carved Rings on Mathani -->
+  <rect x="461" y="138" width="38" height="12" rx="6" fill="#C98A49" />
+  <rect x="461" y="176" width="38" height="12" rx="6" fill="#C98A49" />
+  <rect x="461" y="214" width="38" height="12" rx="6" fill="#C98A49" />
+  <!-- Coiled Cotton Churning Rope -->
+  <path d="M463 148C480 154 486 156 497 152" stroke="#F4EAD4" stroke-width="5" stroke-linecap="round" />
+  <path d="M463 162C480 168 486 170 497 166" stroke="#E3D5B7" stroke-width="5" stroke-linecap="round" />
+  <path d="M463 190C480 196 486 198 497 194" stroke="#F4EAD4" stroke-width="5" stroke-linecap="round" />
+  <path d="M495 192C565 206 620 228 692 220" stroke="#EFE4CC" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 0" />
+  <path d="M464 156C395 170 340 192 268 184" stroke="#EFE4CC" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Warm Specular Highlight on Clay Pot -->
+  <path d="M342 372C312 425 314 495 352 548" stroke="#F6B98D" stroke-opacity="0.28" stroke-width="14" stroke-linecap="round" />
+</svg>

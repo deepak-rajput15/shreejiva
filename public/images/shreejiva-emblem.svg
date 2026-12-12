@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="goldEmblem" x1="15" y1="10" x2="105" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6DC93" />
+      <stop offset="50%" stop-color="#D49A32" />
+      <stop offset="100%" stop-color="#9A6614" />
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" stroke="url(#goldEmblem)" stroke-width="2.5" />
+  <circle cx="60" cy="60" r="47" stroke="url(#goldEmblem)" stroke-width="0.9" stroke-dasharray="3 3" />
+  <!-- Sacred Sun / Ghee Drop Crown -->
+  <path d="M60 18C60 18 71 33 71 42C71 48.075 66.075 53 60 53C53.925 53 49 48.075 49 42C49 33 60 18 60 18Z" fill="url(#goldEmblem)" />
+  <!-- Curved Indigenous Cow Horns / Lotus Crescent -->
+  <path d="M27 52C29 69 43 79 60 79C77 79 91 69 93 52C88 61 76 67 60 67C44 67 32 61 27 52Z" fill="url(#goldEmblem)" />
+  <!-- Lotus Petals Base -->
+  <path d="M60 97C60 97 46 89 41 79C48 82 54 83 60 83C66 83 72 82 79 79C74 89 60 97 60 97Z" fill="url(#goldEmblem)" opacity="0.88" />
+  <path d="M35 84C28 77 25 69 25 62C30 68 35 72 41 75C38 78 36 81 35 84Z" fill="url(#goldEmblem)" opacity="0.65" />
+  <path d="M85 84C92 77 95 69 95 62C90 68 85 72 79 75C82 78 84 81 85 84Z" fill="url(#goldEmblem)" opacity="0.65" />
+</svg>

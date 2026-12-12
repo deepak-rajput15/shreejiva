@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="skyDawn" x1="600" y1="0" x2="600" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3024" />
+      <stop offset="45%" stop-color="#5B5836" />
+      <stop offset="82%" stop-color="#D99B3B" />
+      <stop offset="100%" stop-color="#F7D588" />
+    </linearGradient>
+    <radialGradient id="dawnSun" cx="74%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#FFF7CE" stop-opacity="0.95" />
+      <stop offset="35%" stop-color="#F8C864" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#D99B3B" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="meadowBack" x1="0" y1="360" x2="0" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B5C38" />
+      <stop offset="100%" stop-color="#192D1B" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#skyDawn)" />
+  <rect width="1200" height="675" fill="url(#dawnSun)" />
+
+  <!-- Distant Aravalli Hills -->
+  <path d="M0 370C180 315 340 330 510 365C690 400 910 320 1200 355V480H0V370Z" fill="#2B3E2B" opacity="0.65" />
+  <path d="M0 405C220 365 440 415 680 380C890 348 1050 385 1200 400V675H0V405Z" fill="url(#meadowBack)" />
+
+  <!-- Golden Morning Mist -->
+  <rect x="0" y="385" width="1200" height="55" fill="#FBE19C" opacity="0.16" />
+
+  <!-- Sacred Peepal Tree Silhouette Left -->
+  <path d="M110 470V240C110 240 60 190 95 140C130 90 215 95 245 145C275 195 220 240 165 255V470H110Z" fill="#17241A" opacity="0.88" />
+  <circle cx="155" cy="175" r="95" fill="#1D3222" opacity="0.85" />
+  <circle cx="220" cy="195" r="70" fill="#233B28" opacity="0.8" />
+
+  <!-- Stylized Indigenous Gir Cow Herd (Hero Foreground Silhouette) -->
+  <!-- Cow 1 -->
+  <g transform="translate(410, 395)">
+    <path d="M40 75C40 40 78 24 135 28C185 32 232 28 265 48C285 60 292 85 284 116L272 185H246L242 122C210 128 165 126 125 122L116 185H90L94 114C70 112 52 100 40 75Z" fill="#7D3B1E" />
+    <!-- Characteristic Gir Hump & Dewlap -->
+    <path d="M210 32C225 10 250 12 258 34" fill="#7D3B1E" />
+    <path d="M262 62C276 80 272 112 254 118" stroke="#612B14" stroke-width="8" stroke-linecap="round" />
+    <!-- Curved Gir Horns & Pendulous Ears -->
+    <path d="M276 34C266 14 246 16 244 26" stroke="#E9D6B0" stroke-width="5" stroke-linecap="round" />
+    <ellipse cx="272" cy="60" rx="7" ry="18" transform="rotate(14 272 60)" fill="#612B14" />
+  </g>
+
+  <!-- Cow 2 (Background) -->
+  <g transform="translate(745, 420) scale(0.75)">
+    <path d="M40 75C40 40 78 24 135 28C185 32 232 28 265 48C285 60 292 85 284 116L272 185H246L242 122C210 128 165 126 125 122L116 185H90L94 114C70 112 52 100 40 75Z" fill="#632E17" />
+    <path d="M210 32C225 10 250 12 258 34" fill="#632E17" />
+    <path d="M276 34C266 14 246 16 244 26" stroke="#E9D6B0" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  <!-- Sunlit Foreground Grass Blades -->
+  <path d="M0 615C280 570 590 605 1200 575V675H0V615Z" fill="#132216" />
+</svg>

@@ -1,0 +1,106 @@
+name: Deploy Shreejiva Website to CloudPanel VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: shreejiva-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Build Next.js standalone production bundle
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://shreejiva.com' }}
+        run: npm run build
+
+      - name: Stage Next.js standalone release bundle
+        run: |
+          rm -rf /tmp/shreejiva-bundle
+          mkdir -p /tmp/shreejiva-bundle
+          cp -a .next/standalone/. /tmp/shreejiva-bundle/
+          mkdir -p /tmp/shreejiva-bundle/.next/static
+          cp -a .next/static/. /tmp/shreejiva-bundle/.next/static/
+          cp -a public /tmp/shreejiva-bundle/public
+
+      - name: Setup SSH key
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "${{ secrets.VPS_PORT || '22' }}" -H "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Sync standalone bundle to CloudPanel VPS (shreejiva.com)
+        env:
+          VPS_USER: ${{ secrets.VPS_USER || 'root' }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+        run: |
+          RSYNC_SSH="ssh -i ~/.ssh/id_deploy -p ${VPS_PORT}"
+          rsync -az --delete -e "$RSYNC_SSH" \
+            --exclude='.env' \
+            --exclude='.well-known' \
+            --exclude='logs' \
+            /tmp/shreejiva-bundle/ \
+            "${VPS_USER}@${VPS_HOST}:/home/shreejiva/htdocs/shreejiva.com/"
+
+      - name: Restart PM2 process & verify HTTP health
+        env:
+          VPS_USER: ${{ secrets.VPS_USER || 'root' }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "${VPS_PORT}" "${VPS_USER}@${VPS_HOST}" 'bash -s' << 'ENDSSH'
+          set -euo pipefail
+
+          APP_DIR="/home/shreejiva/htdocs/shreejiva.com"
+
+          if [ ! -f "$APP_DIR/.env" ]; then
+            echo "ERROR: $APP_DIR/.env missing! Run deploy/vps-setup.sh on the VPS first."
+            exit 1
+          fi
+
+          chown -R shreejiva:shreejiva "$APP_DIR"
+
+          su -s /bin/bash shreejiva -c "
+            set -e
+            export PATH=/usr/local/bin:/usr/bin:/bin:\$PATH
+            cd '$APP_DIR'
+            set -a
+            . ./.env
+            set +a
+            pm2 describe shreejiva-web >/dev/null 2>&1 \
+              && pm2 restart shreejiva-web --update-env \
+              || pm2 start '$APP_DIR/server.js' --name shreejiva-web --cwd '$APP_DIR'
+            pm2 save
+          "
+
+          APP_PORT=$(grep -E '^PORT=' "$APP_DIR/.env" 2>/dev/null | cut -d= -f2 | tr -d '"' | tr -d "'" || echo "3000")
+
+          sleep 3
+          curl -sf "http://127.0.0.1:${APP_PORT}/" >/dev/null
+          curl -sf "http://127.0.0.1:${APP_PORT}/sitemap.xml" >/dev/null
+          echo "Shreejiva live & healthy on 127.0.0.1:${APP_PORT}"
+          ENDSSH
